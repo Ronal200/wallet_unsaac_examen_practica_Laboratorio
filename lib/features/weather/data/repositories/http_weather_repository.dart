@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:wallet_unsaac/features/weather/domain/entities/weather_snapshot.dart';
@@ -44,22 +45,12 @@ class HttpWeatherRepository implements WeatherRepository {
     },
   );
 
-  /// TODO(hito4): implementar el manejo robusto de la petición:
-  /// - aplicar `_timeout` con `.timeout(_timeout)`;
-  /// - un código distinto de 200 debe lanzar [WeatherHttpException];
-  /// - `TimeoutException` debe convertirse en [WeatherTimeoutException];
-  /// - `http.ClientException`/`SocketException` en [WeatherNetworkException];
-  /// - un JSON inválido o incompleto en [WeatherFormatException];
-  /// - cualquier otro fallo en [WeatherUnknownException].
-  ///
-  /// La versión base solo contempla el caso feliz y colapsa todos los errores
-  /// en [WeatherUnknownException].
   @override
   Future<WeatherSnapshot> fetchCurrent() async {
     try {
       final response = await _client.get(_uri).timeout(_timeout);
       if (response.statusCode != 200) {
-        throw const WeatherUnknownException();
+        throw WeatherHttpException(response.statusCode);
       }
       final decoded = jsonDecode(response.body);
       if (decoded is! Map<String, dynamic>) {
@@ -68,6 +59,17 @@ class HttpWeatherRepository implements WeatherRepository {
       return WeatherSnapshot.fromOpenMeteo(decoded, location: _location);
     } on WeatherException {
       rethrow;
+    } on TimeoutException {
+      throw const WeatherTimeoutException();
+    } on http.ClientException {
+      throw const WeatherNetworkException();
+    } on SocketException {
+      throw const WeatherNetworkException();
+    } on FormatException {
+      throw const WeatherFormatException();
+    } on TypeError {
+      // Un campo con un tipo inesperado (p. ej. texto en vez de número).
+      throw const WeatherFormatException();
     } catch (_) {
       throw const WeatherUnknownException();
     }
