@@ -1,28 +1,14 @@
-# Bitácora de prompts — Wallet UNSAAC RC 2
+# Bitácora de interacciones con IA — Wallet UNSAAC RC 2
 
-> **Plantilla.** Registra aquí cada ejecución relevante. El informe incluye una
-> versión resumida; conserva esta bitácora en el repositorio para trazabilidad.
-> No pegues secretos ni datos personales.
+Herramienta: Claude Sonnet 5.6. No se ejecutaron los prompts P0–P9 de la guía.
 
-| ID | Fecha | Herramienta / modelo | Hito | Prompt (resumen) | Respuesta de la IA (síntesis) | Decisión (aceptado / corregido / rechazado) | Verificación |
-|---|---|---|---|---|---|---|---|
-| P0 | | | Exploración | | | | |
-| P1 | | | Plan | | | | |
-| P2 | | | H1 | | | | |
-| P3 | | | H2 | | | | |
-| P4 | | | H3 | | | | |
-| P5 | | | H4 | | | | |
-| P6 | | | H4 | | | | |
-| P7 | | | H5 | | | | |
-| P8 | | | H5 | | | | |
-| P9 | | | Cierre | | | | |
-| R1 | | | Corrección | | | | |
-| R2 | | | Corrección | | | | |
-
-## Notas de iteración
-
-- **Fallo detectado:**
-- **Cómo se diagnosticó:**
-- **Prompt de reparación usado:**
-- **Prueba de regresión agregada:**
-- **Aprendizaje:**
+| N.º | Fecha | Pedido (resumen) | Respuesta / decisión | Verificación |
+|---|---|---|---|---|
+| 1 | 29/12 | Desarrollar el examen y dar los pasos | Código H1–H5 y pruebas; integrado | 85/85 |
+| 2 | 29/12 | Repositorio para los commits | Repositorio propio | git push |
+| 3 | 29/12 | Salida de analyze y pruebas | Probar 3.44.9; no aplicado por falta de disco | 19 avisos |
+| 4 | 29/12 | Cobertura | Sin cambios de código | 78.6 % |
+| 5 | 29/12 | Error de Gradle | Omitir validación | App instalada |
+| 6 | 29/12 | Salida de git status | Ignorar `android/build/` | Commits 73f5d6b y f89b506 |
+| 7 | 29/12 | Capturas y datos | Borrador del informe; detectados rótulos superpuestos | Revisión visual |
+| 8 | 29/12 | Release e informe | AAB generado y etiqueta publicada | flutter build |
